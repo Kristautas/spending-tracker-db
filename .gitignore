@@ -1,0 +1,9 @@
+# real data and secrets
+*.xlsx
+.env
+config.*.json
+
+# generated files containing personal data
+sql/04a_emails.sql
+sql/04b_import.sql
+sql/sync_log_additions.tsv
