@@ -10,7 +10,9 @@ with expected(month, kind, entries, total) as (values
     ('2026-11-01', 'Food', 27, 321.12),
     ('2026-11-01', 'Household', 11, 864.24),
     ('2026-11-01', 'Other', 28, 915.94),
-    ('2026-12-01', 'Food', 1, 14.48)
+    ('2026-12-01', 'Food', 9, 137.13),
+    ('2026-12-01', 'Household', 5, 48.75),
+    ('2026-12-01', 'Other', 9, 492.02)
 ),
 actual as (
     select date_trunc('month', t.entry_date)::date as month, c.kind, count(*) as entries, sum(t.amount) as total
