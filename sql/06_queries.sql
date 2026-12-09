@@ -90,3 +90,25 @@ from categories c
 left join transactions t on t.category_id = c.category_id
 where t.transaction_id is null and c.is_active
 order by c.kind, c.sort_order;
+
+-- Q11  five aggregate functions per month: COUNT, SUM, AVG, MIN and MAX
+select date_trunc('month', t.entry_date)::date as month,
+       count(*)                as entries,
+       sum(t.amount)           as total,
+       round(avg(t.amount), 2) as avg_entry,
+       min(t.amount)           as smallest,
+       max(t.amount)           as largest
+from transactions t
+join categories c on c.category_id = t.category_id
+where c.kind <> 'Income'
+group by date_trunc('month', t.entry_date)
+order by month desc;
+
+-- Q12  category/person combinations over 50, with mixed sort order
+select c.kind, c.name as category, p.name as paid_by, count(*) as entries, sum(t.amount) as total
+from transactions t
+join categories c on c.category_id = t.category_id
+join people p     on p.person_id = t.paid_by
+group by c.kind, c.name, p.name
+having sum(t.amount) > 50
+order by c.kind asc, total desc;

@@ -108,12 +108,14 @@ Design points:
 | `sql/04c_parity_check.sql` | compares expected monthly totals with the database (zero rows = match) |
 | `sql/04d_tags.sql` | many-to-many demo data |
 | `sql/05_dml_triggers.sql` | insert, update, delete and trigger demo on a throwaway row |
-| `sql/06_queries.sql` | joins, grouping, subquery, window functions, CTE, anti-join |
+| `sql/06_queries.sql` | Q1-Q12: joins, grouping, aggregates, subquery, window functions, CTE, anti-join |
 | `sql/07_performance.sql` | 100k-row index demo with `EXPLAIN ANALYZE`; DELETE vs TRUNCATE |
+| `sql/08_bulk_dml_transactions.sql` | bulk DML, `COMMIT`/`ROLLBACK`, pagination and `RIGHT JOIN` demos |
 | `tools/xlsx_to_sql.py` | generates the seed and import SQL from the spreadsheet export |
 
 Run `01` to `04`, then the private import files generated locally by `tools/xlsx_to_sql.py`
 (`04a_emails.sql`, `04b_import.sql`; not in this repo because they contain personal data), then `04c`, `04d`, and the demos `05` to `07`.
+Run the blocks in `08_bulk_dml_transactions.sql` one at a time after the other demos; run its cleanup block last.
 
 ## Performance demo (100,000 rows, scratch table)
 
